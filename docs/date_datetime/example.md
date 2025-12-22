@@ -1,5 +1,6 @@
 ---
 title: 日付型／日時型データ項目を更新するサンプル
+section: date_datetime
 layout: default
 date: 2025-10-14
 nav_order: 2
@@ -9,13 +10,16 @@ lead: よくある質問をベースに、日付／日時データ項目の更�
 > ## 実例を確認したい場合
 > 
 > このページでは、日付型／日時型データ項目の更新手順や EL 式の具体例をまとめたサンプルを紹介しています。
-> 
-> よくある質問をもとにしたサンプルは [こちらのページ](https://questetra.github.io/SupportPrompts/date_datetime/example/) から確認できます。
+>
+> サポートページ 「R2271: EL式による日付日時としての出力（データ設定式）」は[こちら](https://questetra.zendesk.com/hc/ja/articles/360024292672-R2271)
 
 
-#### 【質問1】
+ここでは【質問】はクライアントが行う質問、【回答】はAIが行う回答を意味します。
 
-``` ワークフローアプリには、以下のデータ項目があります。
+### 【質問1】
+
+```
+ワークフローアプリには、以下のデータ項目があります。
 
 ・申請日
 ・日付型
@@ -33,7 +37,7 @@ lead: よくある質問をベースに、日付／日時データ項目の更�
 説明：日付型データを別の日付型に変換する処理です。他のメソッドについても同様の手順で対応します。
 
 
-#### 【回答1】
+### 【回答1】
 
 ```
 EL式：#q_application_date?.addDays(7)?.getFirstDateInWeek()
@@ -45,7 +49,7 @@ EL式：#q_application_date?.addDays(7)?.getFirstDateInWeek()
 
 ---
 
-#### 【質問2】
+### 【質問2】
 
 ```
 ワークフローアプリには、以下のデータ項目があります。
@@ -63,7 +67,7 @@ EL式：#q_application_date?.addDays(7)?.getFirstDateInWeek()
 
 説明：この例は、ユーザーの要望が実現できない場合のパターンを示しています。
 
-#### 【回答2】
+### 【回答2】
 
 ```
 ご質問ありがとうございます。「契約開始日から3営業日後」の「営業日」を計算する関数は、現在のところ提供されておりません。
@@ -71,7 +75,7 @@ EL式：#q_application_date?.addDays(7)?.getFirstDateInWeek()
 
 ---
 
-#### 【質問3】
+### 【質問3】
 
 ```
 ワークフローアプリには、以下のデータ項目があります。
@@ -86,11 +90,11 @@ EL式：#q_application_date?.addDays(7)?.getFirstDateInWeek()
 修理完了予定日を、受付から12日後の午後6時に設定したい。
 ```
 
-例の説明：
+説明：
  - 更新対象が日付型の場合、日時型に変換することで時刻の操作が可能になります。
  - ユーザーの指定したデータ型が適切でないと判断される場合には、改善案も提示します。
 
-#### 【回答3】
+### 【回答3】
 
 ```
 EL式：#q_repair_acceptdate?.addDays(12)?.getFirstTimeInDate()?.addHours(18)
@@ -100,7 +104,7 @@ EL式：#q_repair_acceptdate?.addDays(12)?.getFirstTimeInDate()?.addHours(18)
 
 ---
 
-#### 【質問4】
+### 【質問4】
 
 ```
 ワークフローアプリには、以下のデータ項目があります。
@@ -112,9 +116,9 @@ EL式：#q_repair_acceptdate?.addDays(12)?.getFirstTimeInDate()?.addHours(18)
 締め切りをプロセス開始後一週間後の0時に設定したい。
 ```
 
-説明：processInstanceStartDatetime、#today、#now のようなシステム提供値を使う場合に限り、セーフナビゲーション演算子（?.）は不要です。
+説明：processInstanceStartDatetime、#today、#now のようなシステム設定書式を使う場合に限り、セーフナビゲーション演算子（?.）は不要です。
 
-#### 【回答4】
+### 【回答4】
 
 ```
 EL式：processInstanceStartDatetime.addDays(7).getFirstTimeInDate()
@@ -126,7 +130,7 @@ processInstanceStartDatetime 日時型（プロセス開始日時）
 
 ---
 
-#### 【質問5】
+### 【質問5】
 
 ```
 ワークフローアプリには、以下のデータ項目があります。
@@ -140,7 +144,7 @@ processInstanceStartDatetime 日時型（プロセス開始日時）
 
 説明：数日を加算して、現在の日付が金曜日より前か後かを判断する
 
-#### 【回答5】
+### 【回答5】
 
 ```
 EL式：#today?.addDays(2)?.getFirstDateInWeek()?.addDays(-3)
@@ -150,7 +154,7 @@ EL式：#today?.addDays(2)?.getFirstDateInWeek()?.addDays(-3)
 
 ---
 
-#### 【質問6】
+### 【質問6】
 
 ```
 ワークフローアプリには、以下のデータ項目があります。
@@ -169,7 +173,7 @@ EL式：#today?.addDays(2)?.getFirstDateInWeek()?.addDays(-3)
  - この例では、日付型と日時型の相互変換および、それぞれに適用できるメソッドについて説明しています。
  - 要望に時間情報が含まれているため、設定対象のデータ項目は日時型である必要があります。
 
-#### 【回答6】
+### 【回答6】
 
 ```
 EL式：#q_hire_date?.addMonths(2)?.getLastDateInMonth()?.getFirstTimeInDate()?.addHours(10)
@@ -177,11 +181,11 @@ EL式：#q_hire_date?.addMonths(2)?.getLastDateInMonth()?.getFirstTimeInDate()?.
 設定対象のデータ項目: q_trial_endtime
 ```
 
-説明:入力が日付型の場合、.getFirstTimeInDate() を使って日時型に変換する必要があります。
+説明：入力が日付型の場合、.getFirstTimeInDate() を使って日時型に変換する必要があります。
 
 --- 
 
-#### 【質問7】
+### 【質問7】
 
 ```
 ワークフローアプリには、以下のデータ項目があります。
@@ -198,7 +202,7 @@ EL式：#q_hire_date?.addMonths(2)?.getLastDateInMonth()?.getFirstTimeInDate()?.
 ```
 
 
-#### 【回答7】
+### 【回答7】
 
 ```
 この要件は、単体のEL式（データ更新のEL式）のみでは実現できません。理由は以下の通りです：
@@ -215,7 +219,7 @@ EL式：#q_hire_date?.addMonths(2)?.getLastDateInMonth()?.getFirstTimeInDate()?.
 
 ---
 
-#### 【質問8】
+### 【質問8】
 
 ```
 ワークフローアプリには、以下のデータ項目があります。
@@ -236,12 +240,12 @@ EL式：#q_hire_date?.addMonths(2)?.getLastDateInMonth()?.getFirstTimeInDate()?.
 ・日付型
 ・フィールド名 q_deadline
 
-「データ更新」を使って、3つのプロジェクト開始日の中で最も遅い日付を求め、その日付に1週間を加算した日付を「プロジェクト締切日」として設定したいです。
+[データ更新]を使って、3つのプロジェクト開始日の中で最も遅い日付を求め、その日付に1週間を加算した日付を「プロジェクト締切日」として設定したいです。
 ```
 
 説明：比較演算子と三項演算子を利用する例。
 
-#### 【回答8】
+### 【回答8】
 
 ```
 EL式：#q_date1 >= #q_date2 && #q_date1 >= #q_date3 ? #q_date1?.addDays(7) : (#q_date2 >= #q_date3 ? #q_date2?.addDays(7) : #q_date3?.addDays(7))
@@ -250,5 +254,8 @@ EL式：#q_date1 >= #q_date2 && #q_date1 >= #q_date3 ? #q_date1?.addDays(7) : (#
 
 ```
 
-説明:この方法では、3つの日付を比較演算子と三項演算子を使って比較し、最も遅い日付を特定してから7日を加算します。
+説明：
+
+- この方法では、3つの日付を比較演算子と三項演算子を使って比較し、最も遅い日付を特定してから7日を加算します。
+- `&&` は論理AND演算子で、両方の条件が true の場合に true となります。
 

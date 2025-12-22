@@ -60,10 +60,11 @@
     </section>
 
     <div class="kb-content">
-      {% assign siblings = site.pages | where: "dir", page.dir | sort: "nav_order" %}
+      {% assign siblings = site.pages | where: "section", page.section | sort: "nav_order" %}
+
       <aside class="kb-sidebar">
         <div class="kb-sidebar__card">
-          <h2 class="kb-sidebar__title">{{ page.sidebar_title | default: '関連記事' }}</h2>
+          <h2 class="kb-sidebar__title">{{ page.sidebar_title }}</h2>
           <ul class="kb-sidebar__list">
             {% for sibling in siblings %}
               {% if sibling.title and sibling.url != page.url %}
@@ -85,7 +86,37 @@
       </aside>
 
       <article class="kb-article">
+
+      {% if page.url == "/" %}
+<section class="main-categories">
+  <h2>主要カテゴリの記事</h2>
+  <ul>
+    {% assign all_pages = site.pages | sort: "nav_order" %}
+    {% assign sections = all_pages | map: "section" | uniq %}
+
+    {% for sec in sections %}
+      {% if sec %}
+      <li>
+        <strong>
+          {{ site.sections[sec].title | default: sec }}
+        </strong>
+        <ul>
+          {% assign pages_in_section = all_pages | where_exp:"p","p.section == sec" %}
+          {% for p in pages_in_section %}
+          <li>
+            <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
         {{ content }}
+
       </article>
     </div>
   </main>
@@ -96,5 +127,8 @@
       <p class="kb-footer__meta">© {{ 'now' | date: '%Y' }} Questetra Support Prompts</p>
     </div>
   </footer>
+
+
+
 </body>
 </html>
